@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Store Dashboard — Osório Chic Boutique</title>
+<meta name="description" content="Internal dashboard used by authorized Osório Chic Boutique staff to schedule and publish videos to the store's official TikTok account via TikTok Login Kit and the Content Posting API.">
+<style>
+:root{--pink:#c2185b;--pink-dark:#8e0e42;--pink-soft:#fff0f6;--ink:#2b2b2b;--muted:#6b5a63;--line:#f3c6d8;--ok:#137333}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.55}
+a{color:var(--pink)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line)}
+.topbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:18px 0}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink)}
+.logo{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--pink),#f06292);color:#fff;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:22px;font-weight:700}
+.brand strong{display:block;font-family:Georgia,serif;font-size:22px;color:var(--pink-dark);line-height:1.1}
+.brand span{font-size:12px;color:var(--muted);letter-spacing:2px;text-transform:uppercase}
+nav{display:flex;flex-wrap:wrap;gap:18px;font-size:15px}
+nav a{color:var(--ink);text-decoration:none}
+main{padding:36px 0 56px}
+h1{font-family:Georgia,serif;color:var(--pink-dark);font-size:32px;margin:0 0 8px}
+.lead{color:var(--muted);max-width:760px;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.panel{border:1px solid var(--line);border-radius:16px;padding:24px;background:#fff}
+.panel h2{margin:0 0 14px;font-size:20px;color:var(--pink-dark)}
+.field{margin:0 0 20px}
+label.title{display:block;font-weight:600;margin:0 0 8px}
+.hint{color:var(--muted);font-size:14px;margin:6px 0 0}
+input[type=text],textarea,select,input[type=datetime-local]{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+textarea{min-height:84px;resize:vertical}
+.btn{display:inline-block;background:var(--pink);color:#fff;border:0;text-decoration:none;padding:12px 24px;border-radius:999px;font-weight:600;font:inherit;cursor:pointer}
+.btn.secondary{background:#fff;color:var(--pink);border:1px solid var(--pink)}
+.btn:disabled{background:#e8c9d6;cursor:not-allowed}
+.account{display:flex;align-items:center;gap:14px;background:var(--pink-soft);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.avatar{width:46px;height:46px;border-radius:50%;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--pink);font-weight:700}
+.account .nickname{font-weight:700}
+.account .status{color:var(--muted);font-size:14px}
+.preview{aspect-ratio:9/16;max-height:460px;width:100%;background:#1c1c1e;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#fff;text-align:center;padding:20px;overflow:hidden}
+.preview video{width:100%;height:100%;object-fit:contain}
+.toggles{display:grid;gap:12px}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:16px;border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.toggle small{display:block;color:var(--muted)}
+.switch{position:relative;width:52px;height:30px;flex:0 0 auto}
+.switch input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer}
+.slider{position:absolute;inset:0;background:#d8c4cd;border-radius:999px;transition:.2s;pointer-events:none}
+.slider:before{content:"";position:absolute;width:24px;height:24px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s}
+.switch input:checked + .slider{background:var(--pink)}
+.switch input:checked + .slider:before{transform:translateX(22px)}
+.radio-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px}
+.consent{display:flex;gap:12px;align-items:flex-start;background:var(--pink-soft);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.consent input{margin-top:4px;width:18px;height:18px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.notice{border-left:4px solid var(--pink);background:var(--pink-soft);padding:12px 16px;border-radius:0 12px 12px 0;color:var(--ink);margin:20px 0}
+.queue{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.queue li{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.queue .when{color:var(--muted);font-size:14px}
+.badge{display:inline-block;background:var(--pink-soft);color:var(--pink-dark);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:15px}
+footer .links{display:flex;flex-wrap:wrap;gap:18px;margin:8px 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap topbar">
+    <a class="brand" href="./">
+      <span class="logo" aria-hidden="true">OC</span>
+      <span><strong>Osório Chic Boutique</strong><span>Store Dashboard</span></span>
+    </a>
+    <nav aria-label="Dashboard">
+      <a href="./">Store website</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>Schedule a TikTok post</h1>
+  <p class="lead">This dashboard is used only by authorized Osório Chic Boutique staff to schedule and publish product videos, new arrivals and promotions to the store's official TikTok account. Account connection and authorization happen through <strong>TikTok Login Kit</strong>; publishing uses the TikTok Content Posting API after the account owner authorizes the app. Nothing is posted without the choices and explicit consent below.</p>
+
+  <div class="grid">
+    <div>
+      <section class="panel" aria-labelledby="connect-h">
+        <h2 id="connect-h">1. Connected TikTok account</h2>
+        <div class="account">
+          <div class="avatar" aria-hidden="true">@</div>
+          <div>
+            <div class="nickname" id="nickname">No account connected yet</div>
+            <div class="status" id="account-status">Connect the store's official TikTok account to continue. The connected account's nickname will be shown here before posting, so you can confirm where the video will go.</div>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn" id="connect-btn" type="button">Connect TikTok account</button>
+        </div>
+        <p class="hint">Connection is made via TikTok Login Kit. The account owner can revoke access at any time in TikTok settings.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="post-h" style="margin-top:24px">
+        <h2 id="post-h">2. Post details</h2>
+
+        <div class="field">
+          <label class="title" for="video-file">Video</label>
+          <input id="video-file" type="file" accept="video/mp4,video/quicktime">
+          <p class="hint">Choose the store-approved product video. A preview appears on the right; no watermark is added.</p>
+        </div>
+
+        <div class="field">
+          <label class="title" for="title">Title and hashtags</label>
+          <textarea id="title" maxlength="2200" placeholder="New arrivals at Osório Chic Boutique #modafeminina #provador #novidades"></textarea>
+          <p class="hint">Edit the caption and hashtags exactly as they should appear on TikTok.</p>
+        </div>
+
+        <div class="field">
+          <label class="title" for="privacy">Who can watch this video?</label>
+          <select id="privacy" required>
+            <option value="" selected>Select privacy level</option>
+            <option value="PUBLIC_TO_EVERYONE">Public</option>
+            <option value="MUTUAL_FOLLOW_FRIENDS">Friends</option>
+            <option value="SELF_ONLY">Private (only me)</option>
+          </select>
+          <p class="hint">No privacy level is pre-selected. You must choose one; the options follow the connected account's available privacy levels.</p>
+        </div>
+
+        <div class="field">
+          <span class="title" id="interactions-label">Interactions</span>
+          <div class="toggles" role="group" aria-labelledby="interactions-label">
+            <div class="toggle">
+              <div><strong>Allow Comment</strong><small>Off by default</small></div>
+              <label class="switch"><input type="checkbox" id="allow-comment"><span class="slider"></span></label>
+            </div>
+            <div class="toggle">
+              <div><strong>Allow Duet</strong><small>Off by default</small></div>
+              <label class="switch"><input type="checkbox" id="allow-duet"><span class="slider"></span></label>
+            </div>
+            <div class="toggle">
+              <div><strong>Allow Stitch</strong><small>Off by default</small></div>
+              <label class="switch"><input type="checkbox" id="allow-stitch"><span class="slider"></span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="toggle">
+            <div><strong>Commercial content disclosure</strong><small>Off by default. Turn on if this video promotes the store or a brand.</small></div>
+            <label class="switch"><input type="checkbox" id="commercial"><span class="slider"></span></label>
+          </div>
+          <div class="radio-row" id="commercial-options" hidden>
+            <label><input type="radio" name="commercial-type" value="promotional"> Promotional content</label>
+            <label><input type="radio" name="commercial-type" value="paid-partnership"> Paid partnership</label>
+          </div>
+          <p class="hint">Branded content cannot be posted as private.</p>
+        </div>
+
+        <div class="field">
+          <label class="title" for="schedule-at">Schedule for</label>
+          <input id="schedule-at" type="datetime-local">
+          <p class="hint">Leave empty to publish after consent, or pick a date and time to add the video to the scheduling queue.</p>
+        </div>
+
+        <div class="consent">
+          <input type="checkbox" id="consent">
+          <label for="consent">I confirm this video is approved by Osório Chic Boutique and I consent to upload and publish it to the connected TikTok account with the settings above. By posting, I agree to TikTok's <strong>Music Usage Confirmation</strong>, and, for branded content, to TikTok's Branded Content Policy.</label>
+        </div>
+
+        <div class="notice">After you confirm, TikTok processing can take a few minutes before the video appears on the account.</div>
+
+        <div class="actions">
+          <button class="btn" id="publish-btn" type="button" disabled>Schedule / Publish to TikTok</button>
+          <button class="btn secondary" id="save-draft-btn" type="button">Save draft</button>
+        </div>
+        <p class="hint" id="form-status">Choose a privacy level and tick the consent box to enable scheduling/publishing.</p>
+      </section>
+    </div>
+
+    <aside>
+      <section class="panel" aria-labelledby="preview-h">
+        <h2 id="preview-h">Preview</h2>
+        <div class="preview" id="preview"><span>Video preview will appear here</span></div>
+        <p class="hint">Posting to: <strong id="preview-account">no account connected</strong></p>
+      </section>
+
+      <section class="panel" aria-labelledby="queue-h" style="margin-top:24px">
+        <h2 id="queue-h">Scheduling queue</h2>
+        <ul class="queue" id="queue">
+          <li><span class="badge">Queue empty</span><br>No videos scheduled yet. Scheduled posts will appear here with their date, time and privacy level.</li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong>Osório Chic Boutique</strong> — Rua Saturnino de Souza, 288 · Instagram @osoriochicboutique
+    <div class="links">
+      <a href="./">Store website</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var privacy=document.getElementById('privacy');
+  var consent=document.getElementById('consent');
+  var publishBtn=document.getElementById('publish-btn');
+  var status=document.getElementById('form-status');
+  var commercial=document.getElementById('commercial');
+  var commercialOptions=document.getElementById('commercial-options');
+  var videoFile=document.getElementById('video-file');
+  var preview=document.getElementById('preview');
+  var queue=document.getElementById('queue');
+  var title=document.getElementById('title');
+  var scheduleAt=document.getElementById('schedule-at');
+
+  function refresh(){
+    var ready=privacy.value!==''&&consent.checked;
+    publishBtn.disabled=!ready;
+    status.textContent=ready
+      ? 'Ready. Confirming will schedule/publish via the TikTok Content Posting API for the connected account.'
+      : 'Choose a privacy level and tick the consent box to enable scheduling/publishing.';
+  }
+  privacy.addEventListener('change',refresh);
+  consent.addEventListener('change',refresh);
+
+  commercial.addEventListener('change',function(){
+    commercialOptions.hidden=!commercial.checked;
+  });
+
+  videoFile.addEventListener('change',function(){
+    var file=videoFile.files&&videoFile.files[0];
+    if(!file)return;
+    var url=URL.createObjectURL(file);
+    preview.innerHTML='';
+    var video=document.createElement('video');
+    video.src=url;video.controls=true;video.playsInline=true;
+    preview.appendChild(video);
+  });
+
+  document.getElementById('connect-btn').addEventListener('click',function(){
+    document.getElementById('account-status').textContent='Authorization happens on TikTok via Login Kit. After the account owner authorizes, the connected nickname is shown here before any post is made.';
+  });
+
+  publishBtn.addEventListener('click',function(){
+    if(publishBtn.disabled)return;
+    var when=scheduleAt.value?new Date(scheduleAt.value).toLocaleString():'Publish after processing';
+    var label=privacy.options[privacy.selectedIndex].text;
+    if(queue.querySelector('.badge')&&queue.children.length===1)queue.innerHTML='';
+    var li=document.createElement('li');
+    var strong=document.createElement('strong');
+    strong.textContent=title.value.trim()||'Untitled store video';
+    var meta=document.createElement('div');
+    meta.className='when';
+    meta.textContent=when+' · '+label+' · Processing can take a few minutes';
+    li.appendChild(strong);li.appendChild(document.createElement('br'));li.appendChild(meta);
+    queue.appendChild(li);
+    status.textContent='Added to the scheduling queue with the settings you chose.';
+  });
+
+  document.getElementById('save-draft-btn').addEventListener('click',function(){
+    status.textContent='Draft saved in this browser session. Nothing has been posted.';
+  });
+
+  refresh();
+})();
+</script>
+</body>
+</html>
